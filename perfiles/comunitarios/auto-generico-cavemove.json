@@ -1,0 +1,205 @@
+{
+  "formato": "1",
+  "id": "auto-generico-cavemove",
+  "nombre": "Auto · equipo de fábrica",
+  "categoria": "auto",
+  "subtipo": "cabina-generica",
+  "roles": [
+    "oyente"
+  ],
+  "nivel": "comunitario",
+  "curva": {
+    "referencia": "posicion-conductor",
+    "normalizada_en_hz": 1000,
+    "puntos": [
+      [
+        80,
+        4.2
+      ],
+      [
+        100,
+        4.8
+      ],
+      [
+        125,
+        3.2
+      ],
+      [
+        160,
+        1.8
+      ],
+      [
+        200,
+        1.9
+      ],
+      [
+        250,
+        -0.6
+      ],
+      [
+        315,
+        -1.9
+      ],
+      [
+        400,
+        -1.5
+      ],
+      [
+        500,
+        1.6
+      ],
+      [
+        630,
+        0.4
+      ],
+      [
+        800,
+        0.2
+      ],
+      [
+        1000,
+        0.5
+      ],
+      [
+        1250,
+        2.3
+      ],
+      [
+        1600,
+        -1.0
+      ],
+      [
+        2000,
+        -4.0
+      ],
+      [
+        2500,
+        -0.6
+      ],
+      [
+        3150,
+        2.2
+      ],
+      [
+        4000,
+        1.6
+      ],
+      [
+        5000,
+        0.4
+      ],
+      [
+        6300,
+        0.2
+      ]
+    ]
+  },
+  "medicion": {
+    "equipo": "Micrófonos de cabina",
+    "metodo": "Promedio en dB de tres sistemas de fábrica con ecualización neutra, en bandas de un tercio de octava."
+  },
+  "fuente": {
+    "tipo": "derivado",
+    "licencia": "CC-BY-4.0",
+    "atribucion": "CAVEMOVE v4, FORTH-ICS, 10.5281/zenodo.17404917 (cabina y ruido de ruta). In-Car McVAMPIRE v1.0, Cerence GmbH, 10.5281/zenodo.12806684 (retardo y diferencia de nivel). CC BY 4.0."
+  },
+  "entorno": {
+    "lado_cercano": "izquierdo",
+    "retardo_lado_lejano_ms": 1.26,
+    "atenuacion_lado_lejano_db": 1.65,
+    "ruido": {
+      "velocidad_kmh": 100,
+      "curva": {
+        "referencia": "posicion-conductor",
+        "puntos": [
+          [
+            80,
+            74.92
+          ],
+          [
+            100,
+            77.47
+          ],
+          [
+            125,
+            74.84
+          ],
+          [
+            160,
+            71.51
+          ],
+          [
+            200,
+            73.09
+          ],
+          [
+            250,
+            71.92
+          ],
+          [
+            315,
+            70.65
+          ],
+          [
+            400,
+            70.18
+          ],
+          [
+            500,
+            69.09
+          ],
+          [
+            630,
+            65.49
+          ],
+          [
+            800,
+            63.16
+          ],
+          [
+            1000,
+            60.83
+          ],
+          [
+            1250,
+            57.5
+          ],
+          [
+            1600,
+            53.55
+          ],
+          [
+            2000,
+            48.81
+          ],
+          [
+            2500,
+            45.97
+          ],
+          [
+            3150,
+            44.51
+          ],
+          [
+            4000,
+            42.65
+          ],
+          [
+            5000,
+            40.14
+          ],
+          [
+            6300,
+            34.73
+          ]
+        ]
+      }
+    }
+  },
+  "autores": [
+    {
+      "nombre": "Closer"
+    }
+  ],
+  "notas": "Promedio de VW Golf 2011, Smart forfour 2019 y Honda CR-V 2009. Fuera de 80 Hz a 6,3 kHz se mantiene el valor del extremo. El ruido promedia por energía los tres autos y un Alfa Romeo 146 a 100 km/h."
+}

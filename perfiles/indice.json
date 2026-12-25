@@ -1,0 +1,53 @@
+{
+  "formato": "1",
+  "perfiles": [
+    {
+      "id": "auto-generico-cavemove",
+      "nivel": "comunitario",
+      "ruta": "comunitarios/auto-generico-cavemove.json",
+      "sha256": "4bba7adf24a099e2bac57bbf0c61b655d82fcf7591a116969b76dad91db70673"
+    },
+    {
+      "id": "boton-abierto",
+      "nivel": "comunitario",
+      "ruta": "comunitarios/boton-abierto.json",
+      "sha256": "6a1a3e695f203ea554c896f93eb6872ba9a2c517313ded3ddc78494fa36ac097"
+    },
+    {
+      "id": "campo-cercano",
+      "nivel": "comunitario",
+      "ruta": "comunitarios/campo-cercano.json",
+      "sha256": "26db9b7a52cca1735c6f6591094c350b57b2abd7108442d9c1b2a179aa0fa90f"
+    },
+    {
+      "id": "estudio-cerrado",
+      "nivel": "comunitario",
+      "ruta": "comunitarios/estudio-cerrado.json",
+      "sha256": "9b6d4215de89dfdd5ecaddb572ce8293b14d6f38133ddec1c2b3f0a4d8fe4525"
+    },
+    {
+      "id": "in-ear",
+      "nivel": "comunitario",
+      "ruta": "comunitarios/in-ear.json",
+      "sha256": "602ab59933e592d056a6bf154b5d7e9e91554878faa99be02dbafa2845fc7afb"
+    },
+    {
+      "id": "movil-compacto",
+      "nivel": "comunitario",
+      "ruta": "comunitarios/movil-compacto.json",
+      "sha256": "e64e41478abb489fda9f6063789bf994397ac135456b21f6f766eb79c400fa32"
+    },
+    {
+      "id": "movil-estereo",
+      "nivel": "comunitario",
+      "ruta": "comunitarios/movil-estereo.json",
+      "sha256": "f4e55730f3c1977f6408df43234b13cb5f6ad77198ec00fad74188ba9d32fc80"
+    },
+    {
+      "id": "movil-mono",
+      "nivel": "comunitario",
+      "ruta": "comunitarios/movil-mono.json",
+      "sha256": "c802eb1573cb09d9585682616ee88aa3262a964b2c482e4e5df2ffa904350add"
+    }
+  ]
+}

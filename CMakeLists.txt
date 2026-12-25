@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.22)
+
+project(Closer VERSION 1.0.0 LANGUAGES C CXX)
+
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "")
+set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "")
+
+enable_testing()
+
+set(JUCE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/libs/JUCE" CACHE PATH "Código de JUCE")
+add_subdirectory("${JUCE_PATH}" JUCE EXCLUDE_FROM_ALL)
+add_subdirectory(plugin)

@@ -1,0 +1,37 @@
+{
+  "formato": "1",
+  "id": "plantilla-ejemplo",
+  "nombre": "PLANTILLA - no es un dispositivo real",
+  "marca": "Ejemplo",
+  "categoria": "telefono",
+  "subtipo": "parlante-integrado",
+  "roles": ["oyente"],
+  "nivel": "comunitario",
+  "curva": {
+    "referencia": "campo-libre-1m",
+    "normalizada_en_hz": 1000,
+    "puntos": [
+      [100, -30], [200, -20], [300, -15], [400, -11], [500, -7],
+      [800, -2], [1000, 0], [2000, 5], [4000, 6], [8000, 3],
+      [12500, -2], [16000, -10]
+    ]
+  },
+  "medicion": {
+    "equipo": "micrófono de medición calibrado (indicar modelo)",
+    "metodo": "ruido rosa a volumen máximo",
+    "distancia_m": 0.15,
+    "volumen": "máximo"
+  },
+  "fuente": {
+    "tipo": "medicion-propia",
+    "licencia": "CC-BY-SA-4.0",
+    "notas": "Valores ilustrativos para mostrar el formato. No usar como perfil."
+  },
+  "limites": {
+    "mono": true,
+    "corte_grave_hz": 400,
+    "spl_max_db": 85
+  },
+  "autores": [{ "nombre": "Tu nombre" }],
+  "notas": "Copia este archivo, cambia los valores y súbelo a perfiles/comunitarios/."
+}

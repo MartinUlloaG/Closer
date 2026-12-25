@@ -1,0 +1,71 @@
+name: Closer
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  perfiles:
+    name: Validar perfiles
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r herramientas/requirements.txt
+      - run: python -m pytest -q herramientas/pruebas
+      - run: python herramientas/validar_perfiles.py
+      - run: python herramientas/generar_indice.py --comprobar
+
+  plugin:
+    needs: perfiles
+    name: Plugin (${{ matrix.so }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - so: windows
+            runner: windows-latest
+            pluginval_zip: pluginval_Windows.zip
+            pluginval_bin: ./pluginval.exe
+          - so: macos
+            runner: macos-latest
+            pluginval_zip: pluginval_macOS.zip
+            pluginval_bin: ./pluginval.app/Contents/MacOS/pluginval
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+
+      - name: Configurar
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DSIMULADOR_URL_PERFILES=https://raw.githubusercontent.com/${{ github.repository }}/main/perfiles
+
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+
+      - name: Probar motor e importación
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Validar con pluginval
+        shell: bash
+        run: |
+          curl -fsSL --retry 3 "https://github.com/Tracktion/pluginval/releases/latest/download/${{ matrix.pluginval_zip }}" -o pluginval.zip
+          cmake -E tar xf pluginval.zip
+          ${{ matrix.pluginval_bin }} --strictness-level 5 --skip-gui-tests --validate-in-process \
+            --validate "build/plugin/SimuladorSalida_artefacts/Release/VST3/Closer.vst3"
+
+      - name: Subir plugin compilado
+        uses: actions/upload-artifact@v4
+        with:
+          name: Closer-${{ matrix.so }}
+          path: |
+            build/plugin/SimuladorSalida_artefacts/Release/VST3
+            build/plugin/SimuladorSalida_artefacts/Release/AU
+            build/plugin/SimuladorSalida_artefacts/Release/Standalone

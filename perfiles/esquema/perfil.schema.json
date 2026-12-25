@@ -1,0 +1,362 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:closer:perfil:1",
+  "title": "Perfil de dispositivo de escucha",
+  "description": "Respuesta, condiciones de escucha y procedencia de un perfil de Closer.",
+  "type": "object",
+  "required": [
+    "formato",
+    "id",
+    "nombre",
+    "categoria",
+    "roles",
+    "nivel",
+    "curva",
+    "medicion",
+    "fuente",
+    "autores"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "formato": {
+      "description": "Versión del formato de perfil. Cambia solo si el formato cambia de forma incompatible.",
+      "const": "1"
+    },
+    "id": {
+      "description": "Identificador único, en minúsculas y con guiones. Ej: apple-earpods",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 100
+    },
+    "nombre": {
+      "type": "string",
+      "minLength": 1
+    },
+    "marca": {
+      "type": "string"
+    },
+    "categoria": {
+      "enum": [
+        "audifono",
+        "telefono",
+        "auto",
+        "monitor"
+      ]
+    },
+    "subtipo": {
+      "description": "Ej: earbud, in-ear, over-ear, parlante-integrado, cabina-sedan, cabina-hatchback, cabina-pickup, estudio",
+      "type": "string"
+    },
+    "roles": {
+      "description": "oyente = se puede simular como dispositivo del público; escucha = se puede usar como 'con qué estoy escuchando yo' para compensarlo.",
+      "type": "array",
+      "items": {
+        "enum": [
+          "oyente",
+          "escucha"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "nivel": {
+      "description": "Lo asignan los mantenedores. Debe coincidir con la carpeta donde está el archivo.",
+      "enum": [
+        "comunitario",
+        "revisado",
+        "verificado"
+      ]
+    },
+    "curva": {
+      "$ref": "#/$defs/curva"
+    },
+    "medicion": {
+      "type": "object",
+      "required": [
+        "equipo",
+        "metodo"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "equipo": {
+          "description": "Con qué se midió. Ej: 'B&K 5128', 'GRAS 43AG', 'micrófono UMIK-1 calibrado'. Dos curvas solo se comparan bien si el equipo es comparable.",
+          "type": "string"
+        },
+        "metodo": {
+          "description": "Ej: 'ruido rosa a volumen máximo', 'barrido sinusoidal', 'derivado de varias fuentes'",
+          "type": "string"
+        },
+        "distancia_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "volumen": {
+          "description": "Ej: 'máximo', '50%', '85 dB SPL'",
+          "type": "string"
+        },
+        "fecha": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "fuente": {
+      "type": "object",
+      "required": [
+        "tipo",
+        "licencia"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {
+          "enum": [
+            "medicion-propia",
+            "publicacion-con-licencia",
+            "derivado",
+            "modelo"
+          ]
+        },
+        "url": {
+          "type": "string"
+        },
+        "licencia": {
+          "description": "Licencia del dato (identificador SPDX). Los perfiles del repositorio usan CC-BY-SA-4.0 salvo indicación.",
+          "type": "string"
+        },
+        "atribucion": {
+          "type": "string"
+        },
+        "notas": {
+          "type": "string"
+        }
+      }
+    },
+    "limites": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mono": {
+          "description": "true si el dispositivo suma L+R (muchos teléfonos).",
+          "type": "boolean"
+        },
+        "corte_grave_hz": {
+          "description": "Frecuencia aproximada a -10 dB en el grave.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 2000
+        },
+        "spl_max_db": {
+          "type": "number",
+          "minimum": 50,
+          "maximum": 140
+        },
+        "compresion": {
+          "description": "Limitador/compresor interno del dispositivo, si se conoce.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "umbral_db": {
+              "type": "number",
+              "maximum": 0
+            },
+            "ratio": {
+              "type": "number",
+              "minimum": 1
+            },
+            "ataque_ms": {
+              "type": "number",
+              "minimum": 0
+            },
+            "relajacion_ms": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "entorno": {
+      "description": "Solo autos: cómo llega el sonido al conductor y el ruido de ruta.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lado_cercano": {
+          "description": "Lado del parlante más cercano al conductor. 'izquierdo' en autos con volante a la izquierda.",
+          "enum": [
+            "izquierdo",
+            "derecho"
+          ]
+        },
+        "retardo_lado_lejano_ms": {
+          "description": "Cuánto después llega el parlante lejano. Medido: 1.26 ms (McVAMPIRE, Mercedes Clase V).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "atenuacion_lado_lejano_db": {
+          "description": "Cuánto más bajo suena el parlante lejano. Medido: 1.3–2.0 dB (McVAMPIRE).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "ruido": {
+          "type": "object",
+          "required": [
+            "curva"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "velocidad_kmh": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 250
+            },
+            "nivel_dba": {
+              "description": "Nivel total medido del ruido.",
+              "type": "number"
+            },
+            "curva": {
+              "$ref": "#/$defs/espectro"
+            }
+          }
+        }
+      }
+    },
+    "variantes": {
+      "description": "Versiones del mismo dispositivo con curva distinta. Ej: EarPods 'bien puesto' / 'suelto'.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "nombre",
+          "curva"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "curva": {
+            "$ref": "#/$defs/curva"
+          }
+        }
+      }
+    },
+    "autores": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "nombre"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "nombre": {
+            "type": "string"
+          },
+          "contacto": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notas": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "curva": {
+      "type": "object",
+      "required": [
+        "referencia",
+        "puntos"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "referencia": {
+          "description": "Dónde está 'el oído' de la medición. Ej: 'timpano' (audífonos en simulador de cabeza), 'campo-libre-1m' (parlantes), 'posicion-conductor' (autos).",
+          "enum": [
+            "timpano",
+            "campo-libre-1m",
+            "ventana-escucha",
+            "posicion-conductor",
+            "otro"
+          ]
+        },
+        "normalizada_en_hz": {
+          "description": "Frecuencia donde la curva vale 0 dB, para comparar curvas entre sí.",
+          "type": "number"
+        },
+        "puntos": {
+          "description": "Pares [frecuencia_hz, nivel_db] en orden creciente. Es la DESVIACIÓN respecto de una respuesta neutra para su referencia (0 dB = suena neutro). Las mediciones crudas se convierten a desviación con el compilador de perfiles.",
+          "type": "array",
+          "minItems": 10,
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": 10,
+                "maximum": 30000
+              },
+              {
+                "type": "number",
+                "minimum": -80,
+                "maximum": 40
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "maxItems": 65536
+        }
+      }
+    },
+    "espectro": {
+      "description": "Espectro de un sonido (ruido de ruta) en dB SPL por banda, no una desviación.",
+      "type": "object",
+      "required": [
+        "referencia",
+        "puntos"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "referencia": {
+          "enum": [
+            "posicion-conductor",
+            "otro"
+          ]
+        },
+        "puntos": {
+          "description": "Pares [frecuencia_hz, nivel_db_spl] en orden creciente.",
+          "type": "array",
+          "minItems": 10,
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": 10,
+                "maximum": 30000
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 140
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "maxItems": 65536
+        }
+      }
+    }
+  }
+}
